@@ -1,0 +1,358 @@
+:root {
+  color: #172026;
+  background: #f7f8fb;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 14px;
+  letter-spacing: 0;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 360px;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.shell {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-height: 100vh;
+  padding: 16px;
+}
+
+.topbar,
+.traceHeader,
+.sectionTitle,
+.stepNav {
+  display: flex;
+  align-items: center;
+}
+
+.topbar,
+.traceHeader {
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.topbar h1,
+.traceHeader h2,
+.sectionTitle h2,
+.stepCard h3 {
+  margin: 0;
+  line-height: 1.2;
+}
+
+.topbar h1 {
+  font-size: 20px;
+}
+
+.traceHeader h2 {
+  font-size: 15px;
+  font-weight: 650;
+}
+
+.sectionTitle {
+  gap: 8px;
+}
+
+.sectionTitle h2 {
+  font-size: 14px;
+}
+
+.eyebrow {
+  margin: 0 0 3px;
+  color: #63717c;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.panel,
+.workspace,
+.trace,
+.problemSummary {
+  border: 1px solid #dbe2e8;
+  border-radius: 8px;
+  background: #ffffff;
+  padding: 12px;
+}
+
+.panel,
+.workspace,
+.trace {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.field span,
+.examplePreview span,
+.collection > span,
+.variables span {
+  color: #4f5f6b;
+  font-size: 12px;
+  font-weight: 650;
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  border: 1px solid #cfd8e1;
+  border-radius: 6px;
+  background: #ffffff;
+  color: #172026;
+  outline: none;
+}
+
+input,
+select {
+  height: 36px;
+  padding: 0 10px;
+}
+
+textarea {
+  min-height: 160px;
+  resize: vertical;
+  padding: 10px;
+  line-height: 1.45;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: #2570c4;
+  box-shadow: 0 0 0 3px rgba(37, 112, 196, 0.15);
+}
+
+.primaryButton,
+.secondaryButton,
+.iconButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 6px;
+  transition: background 120ms ease, border-color 120ms ease;
+}
+
+.primaryButton,
+.secondaryButton {
+  gap: 8px;
+  min-height: 38px;
+  border: 1px solid transparent;
+  padding: 0 12px;
+  font-weight: 700;
+}
+
+.primaryButton {
+  background: #1d6f5f;
+  color: #ffffff;
+}
+
+.primaryButton:hover {
+  background: #175d50;
+}
+
+.secondaryButton,
+.iconButton {
+  border: 1px solid #cfd8e1;
+  background: #ffffff;
+  color: #172026;
+}
+
+.secondaryButton:hover,
+.iconButton:hover {
+  background: #eef3f7;
+}
+
+.iconButton {
+  width: 34px;
+  height: 34px;
+  flex: 0 0 auto;
+}
+
+.notice {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid #d4dfeb;
+  border-radius: 8px;
+  background: #eef6ff;
+  padding: 10px 12px;
+  color: #284b6e;
+}
+
+.errorNotice {
+  border-color: #f1c9c2;
+  background: #fff1ef;
+  color: #8c2f22;
+}
+
+.problemSummary {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.problemSummary div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.problemSummary span,
+.confidence {
+  border-radius: 999px;
+  padding: 4px 8px;
+  background: #eef3f7;
+  color: #4f5f6b;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.problemSummary p,
+.examplePreview p,
+.coachNotes p,
+.note,
+.output {
+  margin: 0;
+  line-height: 1.45;
+}
+
+.examplePreview {
+  display: grid;
+  gap: 8px;
+  border: 1px solid #e1e7ed;
+  border-radius: 8px;
+  background: #fbfcfd;
+  padding: 10px;
+}
+
+.examplePreview div,
+.variables div {
+  display: grid;
+  gap: 4px;
+}
+
+code {
+  display: inline-block;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  border-radius: 5px;
+  background: #eef3f7;
+  padding: 4px 6px;
+  color: #1b2b36;
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  font-size: 12px;
+}
+
+.confidence.low {
+  background: #fff1ef;
+  color: #8c2f22;
+}
+
+.confidence.medium {
+  background: #fff7df;
+  color: #755114;
+}
+
+.confidence.high {
+  background: #e7f6ef;
+  color: #196144;
+}
+
+.stepNav {
+  justify-content: center;
+  gap: 10px;
+}
+
+.stepNav span {
+  min-width: 110px;
+  text-align: center;
+  font-weight: 700;
+}
+
+.stepCard {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  border: 1px solid #dbe2e8;
+  border-radius: 8px;
+  padding: 12px;
+}
+
+.stepRef {
+  margin: 0;
+  color: #63717c;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.collection,
+.variables {
+  display: grid;
+  gap: 8px;
+}
+
+.collectionItems {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.activeItem {
+  background: #dff3ee;
+  color: #0f5b4c;
+  outline: 2px solid #5db8a4;
+}
+
+.variables {
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+}
+
+.variables p {
+  margin: 0;
+  color: #63717c;
+}
+
+.coachNotes,
+.emptyState {
+  border-radius: 8px;
+  background: #f4f7fa;
+  padding: 10px;
+}
+
+.spin {
+  animation: spin 900ms linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

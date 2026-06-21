@@ -1,0 +1,25 @@
+{
+  "manifest_version": 3,
+  "name": "LeetCode Pseudocode Coach",
+  "description": "Dry-run your pseudocode on LeetCode examples with an AI coach that nudges instead of revealing solutions.",
+  "version": "0.1.0",
+  "action": {
+    "default_title": "Open Pseudocode Coach"
+  },
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://leetcode.com/problems/*", "https://www.leetcode.com/problems/*"],
+      "js": ["contentScript.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "host_permissions": ["https://leetcode.com/problems/*", "https://www.leetcode.com/problems/*", "https://api.openai.com/*"],
+  "permissions": ["activeTab", "scripting", "sidePanel", "storage", "tabs"],
+  "side_panel": {
+    "default_path": "sidepanel.html"
+  }
+}
